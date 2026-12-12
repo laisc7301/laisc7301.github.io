@@ -1,100 +1,64 @@
-<!DOCTYPE html>
-<html>
-
+<!doctype html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
-    <title>多目标追踪（MOT）</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101827">
+    <title>多目标追踪训练</title>
     <link rel="stylesheet" href="./css/index.css">
-
-    <style>
-
-    </style>
 </head>
-
 <body>
+    <main class="app-shell">
+        <header class="app-header">
+            <p class="eyebrow">注意力训练</p>
+            <h1>多目标追踪 <span>MOT</span></h1>
+            <p class="intro">记住红色目标，观察它们混入移动球群后的位置，再选出你追踪的球。</p>
+        </header>
 
+        <section class="startdiv panel" aria-labelledby="setup-title">
+            <div class="panel-heading">
+                <div>
+                    <p class="eyebrow">训练设置</p>
+                    <h2 id="setup-title">准备开始</h2>
+                </div>
+            </div>
+            <form id="game-settings">
+                <fieldset class="speed-options">
+                    <legend>移动速度</legend>
+                    <label><input type="radio" name="speed" value="slow"> 慢</label>
+                    <label><input type="radio" name="speed" value="medium" checked> 中</label>
+                    <label><input type="radio" name="speed" value="fast"> 快</label>
+                </fieldset>
+                <div class="number-options">
+                    <label>球的总数<input class="zqs" type="number" min="2" max="60" value="8" required></label>
+                    <label>追踪目标数<input class="zzqs" type="number" min="1" max="7" value="3" required></label>
+                    <label>训练轮数<input class="yxcs" type="number" min="1" max="50" value="10" required></label>
+                </div>
+                <button class="ks primary-button" type="submit">开始训练 <span aria-hidden="true">→</span></button>
+            </form>
+        </section>
 
+        <section class="game-panel panel" aria-label="多目标追踪游戏">
+            <div class="game-toolbar">
+                <p class="game-instruction" id="game-instruction">先记住亮起的目标</p>
+                <p class="sycs" aria-live="polite">设置好训练参数后开始</p>
+            </div>
+            <div class="gamediv" aria-label="球的活动区域"></div>
+            <div class="action-row">
+                <button class="okok primary-button" type="button" hidden>提交选择</button>
+                <span class="selection-hint" aria-live="polite"></span>
+            </div>
+        </section>
 
-    <div class="startdiv">
-
-        <!-- <p class="t1">难度：</p>
-    <div class="b1">
-        <div class="b2">
-            简单
-            <br />
-            6追2
-        </div>
-    </div>
-    <div class="b1">
-        <div class="b2">
-            中等
-            <br />
-            8追3
-        </div>
-    </div>
-    <div class="b1">
-        <div class="b2">
-            困难
-            <br />
-            12追4
-        </div>
-    </div> -->
-
-        <form id="myForm">
-            <span class="sspan">速度：
-
-                <label><input type="radio" name="sd" value="slow"> 慢</label>
-                <label><input type="radio" name="sd" value="medium" checked> 中</input></label>
-                <label><input type="radio" name="sd" value="fast"> 快</input></label>
-                <br />
-                总球数：<input type="number" class="zqs" value="8">
-                <br />
-                追踪球数：<input type="number" class="zzqs" value="3">
-
-                <br />
-                游戏次数：<input type="number" class="yxcs" value="10">
-
-
-                <br />
-            </span>
-
-            <!-- <button type="button" onclick="getValue()">获取</button> -->
-        </form>
-        <br />
-        <br />
-
-
-
-        <button class="ks" onclick="start()">开始</button>
-    </div>
-
-
-
-    <div class="gamediv">
-        <!-- <div class="gamediv2 ball0"></div>
-        <div class="gamediv2 ball1"></div>
-        <div class="gamediv2 ball2"></div>
-        <div class="gamediv2 ball3"></div>
-        <div class="gamediv2 ball4"></div>
-        <div class="gamediv2 ball5"></div> -->
-
-
-    </div>
-
-    <button class="okok" onclick="okok()">提交</button><span class="sycs"></span>
-
-    <p>开始时：红色球为将要选择的球
-        <br />结束后：
-        <br />绿色的球为正确选中的球
-        <br />黄色的球为应该选中但未选中的球
-        <br />红色的球为选错的球
-    </p>
-
-
-
-
-
-    <script src="./js/index.js"></script>
+        <section class="legend panel" aria-label="游戏说明">
+            <h2>怎么玩</h2>
+            <ol>
+                <li>记住开始时亮起的红色球。</li>
+                <li>球群移动时持续追踪这些目标。</li>
+                <li>移动结束后选中目标并提交；绿色表示正确，黄色表示漏选，红色表示误选。</li>
+            </ol>
+        </section>
+    </main>
+    <script src="./js/index.js" defer></script>
 </body>
-
 </html>
