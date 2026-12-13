@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="免费在线随机字符串生成器，可自定义长度、字符集和生成数量。">
+  <title>随机字符串生成器</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #69758b;
+      --line: #e1e7f0;
+      --surface: #fff;
+      --canvas: #f5f7fb;
+      --accent: #6558e8;
+      --accent-dark: #5144d1;
+      --accent-soft: #f0efff;
+      --success: #16815c;
+      --danger: #c2414d;
+      --shadow: 0 18px 60px rgba(37, 47, 79, .09);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      padding: 40px 20px 56px;
+      background: radial-gradient(ellipse at 50% -18%, #e9e7ff 0, transparent 44%), var(--canvas);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+
+    .page { width: min(100%, 760px); margin: 0 auto; }
+    .topbar { margin-bottom: 24px; }
+    .home-link { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
+    .home-link:hover { color: var(--accent); }
+    .home-link span { margin-right: 6px; }
+
+    .card {
+      overflow: hidden;
+      border: 1px solid rgba(225, 231, 240, .9);
+      border-radius: 22px;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+
+    .intro { padding: 34px 38px 28px; border-bottom: 1px solid var(--line); }
+    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); letter-spacing: -.035em; line-height: 1.2; }
+    .subtitle { max-width: 570px; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
+    .content { display: grid; gap: 26px; padding: 30px 38px 36px; }
+    .section-title { margin: 0 0 14px; font-size: 15px; font-weight: 750; }
+    .field-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
+    .hint { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+
+    .control-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 14px; }
+    .input-wrap { position: relative; }
+    input[type="number"], input[type="text"], textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font: inherit;
+      transition: border-color .16s, box-shadow .16s;
+    }
+    input[type="number"], input[type="text"] { min-height: 46px; padding: 10px 13px; }
+    textarea { min-height: 92px; padding: 12px 13px; resize: vertical; }
+    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(101, 88, 232, .13); }
+    .input-suffix { position: absolute; top: 50%; right: 13px; color: var(--muted); font-size: 12px; transform: translateY(-50%); pointer-events: none; }
+    .input-wrap input { padding-right: 55px; }
+
+    .presets { display: flex; flex-wrap: wrap; gap: 9px; }
+    .toggle {
+      display: inline-flex;
+      min-height: 40px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: #364158;
+      cursor: pointer;
+      font-size: 13px;
+      user-select: none;
+    }
+    .toggle:has(input:checked) { border-color: #cac6ff; background: var(--accent-soft); color: #4237bd; }
+    .toggle input { accent-color: var(--accent); }
+    .toggle:focus-within { outline: 3px solid rgba(101, 88, 232, .15); }
+
+    .custom-area { margin-top: 16px; }
+    .custom-area textarea { min-height: 78px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      min-height: 44px;
+      padding: 10px 17px;
+      border: 0;
+      border-radius: 10px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      transition: background .15s, transform .15s, box-shadow .15s;
+    }
+    button:active { transform: translateY(1px); }
+    button:focus-visible { outline: 3px solid rgba(101, 88, 232, .25); outline-offset: 2px; }
+    .primary { background: var(--accent); color: #fff; box-shadow: 0 5px 12px rgba(101, 88, 232, .19); }
+    .primary:hover { background: var(--accent-dark); }
+    .secondary { border: 1px solid var(--line); background: #fff; color: #364158; }
+    .secondary:hover { background: #f8f9fc; }
+
+    .result-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+    .result-head .section-title { margin: 0; }
+    .result-count { color: var(--muted); font-size: 12px; }
+    .results { display: grid; gap: 9px; }
+    .result {
+      width: 100%;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      background: #fafbfe;
+      color: #252d43;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      overflow-wrap: anywhere;
+      user-select: all;
+    }
+    .result:empty::before { color: #9aa3b4; content: "点击生成，结果会显示在这里"; font-family: inherit; }
+    .status { min-height: 20px; margin: 9px 0 0; color: var(--success); font-size: 13px; }
+    .status.error { color: var(--danger); }
+    .privacy { display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; border-radius: 10px; background: #f7f8fc; color: var(--muted); font-size: 12px; }
+    .privacy b { color: #3b465b; }
+
+    @media (max-width: 600px) {
+      body { padding: 24px 14px 36px; }
+      .intro { padding: 27px 22px 22px; }
+      .content { gap: 23px; padding: 24px 22px 27px; }
+      .control-row { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; }
+      .toggle { flex: 1 1 calc(50% - 9px); }
+      .actions button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <nav class="topbar" aria-label="页面导航">
+      <a class="home-link" href="https://laisc7301.github.io/"><span aria-hidden="true">←</span>返回首页</a>
+    </nav>
+
+    <article class="card">
+      <header class="intro">
+        <p class="eyebrow">小工具 · 随机生成</p>
+        <h1>随机字符串生成器</h1>
+        <p class="subtitle">设置长度和字符范围，快速生成随机字符串。结果仅在当前浏览器中生成。</p>
+      </header>
+
+      <form class="content" id="generatorForm">
+        <section aria-labelledby="settingsTitle">
+          <h2 class="section-title" id="settingsTitle">生成设置</h2>
+          <div class="control-row">
+            <div>
+              <label class="field-label" for="length">字符长度</label>
+              <div class="input-wrap">
+                <input id="length" name="length" type="number" min="1" max="256" step="1" value="16" inputmode="numeric" required>
+                <span class="input-suffix">1–256</span>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="quantity">生成数量</label>
+              <input id="quantity" name="quantity" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" required>
+            </div>
+          </div>
+          <p class="hint">每条长度最多 256 个字符，一次最多生成 20 条。</p>
+        </section>
+
+        <section aria-labelledby="charsetTitle">
+          <h2 class="section-title" id="charsetTitle">包含的字符</h2>
+          <div class="presets">
+            <label class="toggle"><input type="checkbox" name="charsetPart" value="uppercase" checked> 大写字母 <span aria-hidden="true">A–Z</span></label>
+            <label class="toggle"><input type="checkbox" name="charsetPart" value="lowercase" checked> 小写字母 <span aria-hidden="true">a–z</span></label>
+            <label class="toggle"><input type="checkbox" name="charsetPart" value="numbers" checked> 数字 <span aria-hidden="true">0–9</span></label>
+            <label class="toggle"><input type="checkbox" name="charsetPart" value="symbols"> 符号 <span aria-hidden="true">!@#</span></label>
+          </div>
+          <div class="custom-area">
+            <label class="field-label" for="customChars">自定义字符（可选）</label>
+            <textarea id="customChars" name="customChars" placeholder="例如：中文字符、额外符号或你自己的字符集"></textarea>
+            <p class="hint">自定义字符会和上方选项合并；重复字符会自动去重。</p>
+          </div>
+        </section>
+
+        <div class="actions">
+          <button class="primary" type="submit">生成字符串</button>
+          <button class="secondary" id="copyAll" type="button">复制全部</button>
+        </div>
+
+        <section aria-labelledby="resultTitle" aria-live="polite">
+          <div class="result-head">
+            <h2 class="section-title" id="resultTitle">生成结果</h2>
+            <span class="result-count" id="resultCount">尚未生成</span>
+          </div>
+          <div class="results" id="results"></div>
+          <p class="status" id="status" role="status"></p>
+        </section>
+
+        <aside class="privacy"><span aria-hidden="true">✦</span><span><b>本地生成</b>　使用浏览器的安全随机数接口，字符串不会发送到服务器。</span></aside>
+      </form>
+    </article>
+  </main>
+
+  <script>
+    (() => {
+      const form = document.getElementById('generatorForm');
+      const lengthInput = document.getElementById('length');
+      const quantityInput = document.getElementById('quantity');
+      const customChars = document.getElementById('customChars');
+      const results = document.getElementById('results');
+      const resultCount = document.getElementById('resultCount');
+      const status = document.getElementById('status');
+      const copyAllButton = document.getElementById('copyAll');
+      const groups = {
+        uppercase: 'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+        lowercase: 'abcdefghijklmnopqrstuvwxyz',
+        numbers: '0123456789',
+        symbols: '!@#$%^&*()-_=+[]{};:,.<>/?~'
+      };
+
+      function getCharset() {
+        const selected = Array.from(form.querySelectorAll('input[name="charsetPart"]:checked'))
+          .map((input) => groups[input.value]);
+        const custom = customChars.value.replace(/[\r\n]+/g, '');
+        return Array.from(new Set(Array.from(selected.join('') + custom)));
+      }
+
+      function randomIndex(max) {
+        const range = 0x100000000;
+        const limit = Math.floor(range / max) * max;
+        const value = new Uint32Array(1);
+        do { crypto.getRandomValues(value); } while (value[0] >= limit);
+        return value[0] % max;
+      }
+
+      function makeString(charset, length) {
+        let output = '';
+        for (let i = 0; i < length; i += 1) output += charset[randomIndex(charset.length)];
+        return output;
+      }
+
+      function showStatus(message, isError = false) {
+        status.textContent = message;
+        status.classList.toggle('error', isError);
+      }
+
+      function generate(event) {
+        if (event) event.preventDefault();
+        const length = Number(lengthInput.value);
+        const quantity = Number(quantityInput.value);
+        const charset = getCharset();
+        if (!Number.isInteger(length) || length < 1 || length > 256) {
+          lengthInput.setCustomValidity('请输入 1 到 256 之间的整数。');
+          lengthInput.reportValidity();
+          return;
+        }
+        lengthInput.setCustomValidity('');
+        if (!Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+          quantityInput.setCustomValidity('请输入 1 到 20 之间的整数。');
+          quantityInput.reportValidity();
+          return;
+        }
+        quantityInput.setCustomValidity('');
+        if (charset.length === 0) {
+          showStatus('请至少选择一种字符，或输入自定义字符。', true);
+          return;
+        }
+        if (!globalThis.crypto || typeof crypto.getRandomValues !== 'function') {
+          showStatus('当前浏览器不支持安全随机数，请使用较新的浏览器打开。', true);
+          return;
+        }
+
+        results.replaceChildren();
+        try {
+          for (let i = 0; i < quantity; i += 1) {
+            const row = document.createElement('div');
+            row.className = 'result';
+            row.textContent = makeString(charset, length);
+            row.setAttribute('aria-label', `第 ${i + 1} 条生成结果`);
+            results.append(row);
+          }
+        } catch (error) {
+          results.replaceChildren();
+          showStatus('生成失败，请检查浏览器是否支持安全随机数。', true);
+          return;
+        }
+        resultCount.textContent = `${quantity} 条 · 每条 ${length} 个字符`;
+        showStatus('生成完成');
+      }
+
+      async function copyAll() {
+        const values = Array.from(results.children, (row) => row.textContent);
+        if (values.length === 0) {
+          showStatus('请先生成字符串。', true);
+          return;
+        }
+        const text = values.join('\n');
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const temporary = document.createElement('textarea');
+            temporary.value = text;
+            temporary.style.position = 'fixed';
+            temporary.style.opacity = '0';
+            document.body.append(temporary);
+            temporary.select();
+            const copied = document.execCommand('copy');
+            temporary.remove();
+            if (!copied) throw new Error('Clipboard copy failed');
+          }
+          showStatus(values.length > 1 ? `已复制 ${values.length} 条结果。` : '结果已复制。');
+        } catch (error) {
+          showStatus('复制失败，请选中结果后手动复制。', true);
+        }
+      }
+
+      form.addEventListener('submit', generate);
+      copyAllButton.addEventListener('click', copyAll);
+      [lengthInput, quantityInput].forEach((input) => input.addEventListener('input', () => input.setCustomValidity('')));
+      generate();
+    })();
+  </script>
+</body>
+</html>
