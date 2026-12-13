@@ -10,7 +10,8 @@
     const targetInput = document.querySelector('.zzqs');
     const roundsInput = document.querySelector('.yxcs');
 
-    const PHASE_LENGTH = 1000;
+    const CUE_LENGTH = 1000;
+    const TRACKING_LENGTH = 3000;
     const speedBySetting = { slow: 55, medium: 105, fast: 175 };
 
     let balls = [];
@@ -192,11 +193,11 @@
         const deltaSeconds = Math.min((now - lastFrame) / 1000, 0.04);
         lastFrame = now;
 
-        if (phase === 'cue' && now - phaseStartedAt >= PHASE_LENGTH) {
+        if (phase === 'cue' && now - phaseStartedAt >= CUE_LENGTH) {
             startMovement(now);
         } else if (phase === 'moving') {
             moveBalls(now, deltaSeconds);
-            if (now - phaseStartedAt >= PHASE_LENGTH) {
+            if (now - phaseStartedAt >= TRACKING_LENGTH) {
                 showAnswer();
                 return;
             }
