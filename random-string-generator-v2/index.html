@@ -9,17 +9,15 @@
   <style>
     :root {
       color-scheme: light;
-      --ink: #172033;
-      --muted: #69758b;
-      --line: #e1e7f0;
+      --ink: #202634;
+      --muted: #70798a;
+      --line: #e3e6ec;
       --surface: #fff;
-      --canvas: #f5f7fb;
-      --accent: #6558e8;
-      --accent-dark: #5144d1;
-      --accent-soft: #f0efff;
+      --canvas: #f7f8fa;
+      --accent: #4f46cf;
+      --accent-dark: #4038b6;
       --success: #16815c;
       --danger: #c2414d;
-      --shadow: 0 18px 60px rgba(37, 47, 79, .09);
     }
 
     * { box-sizing: border-box; }
@@ -27,15 +25,15 @@
     body {
       min-width: 320px;
       margin: 0;
-      padding: 40px 20px 56px;
-      background: radial-gradient(ellipse at 50% -18%, #e9e7ff 0, transparent 44%), var(--canvas);
+      padding: 32px 20px 48px;
+      background: var(--canvas);
       color: var(--ink);
       font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.5;
     }
 
-    .page { width: min(100%, 760px); margin: 0 auto; }
-    .topbar { margin-bottom: 24px; }
+    .page { width: min(100%, 680px); margin: 0 auto; }
+    .topbar { margin-bottom: 16px; }
     .home-link { color: var(--muted); font-size: 14px; font-weight: 600; text-decoration: none; }
     .home-link:hover { color: var(--accent); }
     .home-link span { margin-right: 6px; }
@@ -43,35 +41,32 @@
     .card {
       overflow: hidden;
       border: 1px solid rgba(225, 231, 240, .9);
-      border-radius: 22px;
+      border-radius: 12px;
       background: var(--surface);
-      box-shadow: var(--shadow);
     }
 
-    .intro { padding: 34px 38px 28px; border-bottom: 1px solid var(--line); }
-    .eyebrow { margin: 0 0 8px; color: var(--accent); font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
-    h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); letter-spacing: -.035em; line-height: 1.2; }
-    .subtitle { max-width: 570px; margin: 10px 0 0; color: var(--muted); font-size: 15px; }
-    .content { display: grid; gap: 26px; padding: 30px 38px 36px; }
-    .section-title { margin: 0 0 14px; font-size: 15px; font-weight: 750; }
+    .intro { padding: 24px 28px 18px; }
+    h1 { margin: 0; font-size: 25px; letter-spacing: -.025em; line-height: 1.3; }
+    .content { display: grid; gap: 22px; padding: 8px 28px 28px; }
+    .section-title { margin: 0 0 12px; font-size: 14px; font-weight: 750; }
     .field-label { display: block; margin-bottom: 8px; font-size: 13px; font-weight: 700; }
-    .hint { margin: 7px 0 0; color: var(--muted); font-size: 12px; }
+    .hint { margin: 6px 0 0; color: var(--muted); font-size: 12px; }
 
     .control-row { display: grid; grid-template-columns: minmax(0, 1fr) 160px; gap: 14px; }
     .input-wrap { position: relative; }
     input[type="number"], input[type="text"], textarea {
       width: 100%;
       border: 1px solid var(--line);
-      border-radius: 10px;
+      border-radius: 7px;
       outline: none;
       background: #fff;
       color: var(--ink);
       font: inherit;
-      transition: border-color .16s, box-shadow .16s;
+      transition: border-color .16s;
     }
     input[type="number"], input[type="text"] { min-height: 46px; padding: 10px 13px; }
     textarea { min-height: 92px; padding: 12px 13px; resize: vertical; }
-    input:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(101, 88, 232, .13); }
+    input:focus, textarea:focus { border-color: var(--accent); }
     .input-suffix { position: absolute; top: 50%; right: 13px; color: var(--muted); font-size: 12px; transform: translateY(-50%); pointer-events: none; }
     .input-wrap input { padding-right: 55px; }
 
@@ -83,15 +78,15 @@
       gap: 8px;
       padding: 8px 11px;
       border: 1px solid var(--line);
-      border-radius: 9px;
+      border-radius: 7px;
       color: #364158;
       cursor: pointer;
       font-size: 13px;
       user-select: none;
     }
-    .toggle:has(input:checked) { border-color: #cac6ff; background: var(--accent-soft); color: #4237bd; }
+    .toggle:has(input:checked) { border-color: #b9b5ee; color: #4237bd; }
     .toggle input { accent-color: var(--accent); }
-    .toggle:focus-within { outline: 3px solid rgba(101, 88, 232, .15); }
+    .toggle:focus-within { outline: 2px solid rgba(79, 70, 207, .2); }
 
     .custom-area { margin-top: 16px; }
     .custom-area textarea { min-height: 78px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
@@ -100,16 +95,16 @@
       min-height: 44px;
       padding: 10px 17px;
       border: 0;
-      border-radius: 10px;
+      border-radius: 7px;
       cursor: pointer;
       font: inherit;
       font-size: 14px;
       font-weight: 700;
-      transition: background .15s, transform .15s, box-shadow .15s;
+      transition: background .15s, transform .15s;
     }
     button:active { transform: translateY(1px); }
     button:focus-visible { outline: 3px solid rgba(101, 88, 232, .25); outline-offset: 2px; }
-    .primary { background: var(--accent); color: #fff; box-shadow: 0 5px 12px rgba(101, 88, 232, .19); }
+    .primary { background: var(--accent); color: #fff; }
     .primary:hover { background: var(--accent-dark); }
     .secondary { border: 1px solid var(--line); background: #fff; color: #364158; }
     .secondary:hover { background: #f8f9fc; }
@@ -123,24 +118,21 @@
       min-height: 46px;
       padding: 12px 14px;
       border: 1px solid var(--line);
-      border-radius: 9px;
-      background: #fafbfe;
+      border-radius: 7px;
+      background: #fafafa;
       color: #252d43;
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 14px;
       overflow-wrap: anywhere;
       user-select: all;
     }
-    .result:empty::before { color: #9aa3b4; content: "点击生成，结果会显示在这里"; font-family: inherit; }
+    .result:empty::before { color: #9aa3b4; content: "生成结果显示在这里"; font-family: inherit; }
     .status { min-height: 20px; margin: 9px 0 0; color: var(--success); font-size: 13px; }
     .status.error { color: var(--danger); }
-    .privacy { display: flex; align-items: flex-start; gap: 9px; padding: 12px 14px; border-radius: 10px; background: #f7f8fc; color: var(--muted); font-size: 12px; }
-    .privacy b { color: #3b465b; }
-
     @media (max-width: 600px) {
       body { padding: 24px 14px 36px; }
-      .intro { padding: 27px 22px 22px; }
-      .content { gap: 23px; padding: 24px 22px 27px; }
+      .intro { padding: 22px 18px 14px; }
+      .content { gap: 20px; padding: 8px 18px 22px; }
       .control-row { grid-template-columns: minmax(0, 1fr) 112px; gap: 10px; }
       .toggle { flex: 1 1 calc(50% - 9px); }
       .actions button { flex: 1; }
@@ -155,9 +147,7 @@
 
     <article class="card">
       <header class="intro">
-        <p class="eyebrow">小工具 · 随机生成</p>
         <h1>随机字符串生成器</h1>
-        <p class="subtitle">设置长度和字符范围，快速生成随机字符串。结果仅在当前浏览器中生成。</p>
       </header>
 
       <form class="content" id="generatorForm">
@@ -176,7 +166,7 @@
               <input id="quantity" name="quantity" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" required>
             </div>
           </div>
-          <p class="hint">每条长度最多 256 个字符，一次最多生成 20 条。</p>
+          <p class="hint">长度 1–256；数量 1–20。</p>
         </section>
 
         <section aria-labelledby="charsetTitle">
@@ -190,7 +180,7 @@
           <div class="custom-area">
             <label class="field-label" for="customChars">自定义字符（可选）</label>
             <textarea id="customChars" name="customChars" placeholder="例如：中文字符、额外符号或你自己的字符集"></textarea>
-            <p class="hint">自定义字符会和上方选项合并；重复字符会自动去重。</p>
+            <p class="hint">重复字符会保留，并按重复次数参与抽取。</p>
           </div>
         </section>
 
@@ -208,7 +198,6 @@
           <p class="status" id="status" role="status"></p>
         </section>
 
-        <aside class="privacy"><span aria-hidden="true">✦</span><span><b>本地生成</b>　使用浏览器的安全随机数接口，字符串不会发送到服务器。</span></aside>
       </form>
     </article>
   </main>
@@ -234,7 +223,7 @@
         const selected = Array.from(form.querySelectorAll('input[name="charsetPart"]:checked'))
           .map((input) => groups[input.value]);
         const custom = customChars.value.replace(/[\r\n]+/g, '');
-        return Array.from(new Set(Array.from(selected.join('') + custom)));
+        return Array.from(selected.join('') + custom);
       }
 
       function randomIndex(max) {
